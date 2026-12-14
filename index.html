@@ -22,7 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=2.4.13">
-</head>
+<style>
+.refreshed-preview .dash-main{background:#f4f5f9}.refreshed-preview .preview-welcome{background:#24263b;color:white;border:0}.refreshed-preview .preview-welcome h2,.refreshed-preview .preview-welcome p{color:white}.refreshed-preview .preview-welcome small{color:#e2c66e}.refreshed-preview .mini-brand img{width:100%;max-width:90px;object-fit:contain}.refreshed-preview .metric-grid article:nth-child(1){background:#e8eefb}.refreshed-preview .metric-grid article:nth-child(2){background:#e7f0e8}.refreshed-preview .metric-grid article:nth-child(3){background:#eee8f8}.refreshed-preview .metric-grid article:nth-child(4){background:#faf0d8}.refreshed-preview .refresh-quick{background:white;border:1px solid #dce1eb;border-radius:10px;padding:10px;margin:10px 0}.refreshed-preview .quick-action-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.refreshed-preview .quick-action-grid span{min-height:30px;padding:5px;background:#f4f5f9}.refreshed-preview .quick-action-grid b{font-size:8px}.refreshed-preview .refresh-alert{display:flex;justify-content:space-between;gap:4px;background:#e8eefb;border-radius:5px;padding:7px;margin:5px 0;font-size:10px}.refreshed-preview .refresh-alert:nth-child(2){background:#f6e5e5}.refreshed-preview .refresh-alert:nth-child(3){background:#faf0d8}.refreshed-preview .refresh-alert:nth-child(4){background:#e7f0e8}@media(max-width:600px){.refreshed-preview .quick-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
 
 <body>
   <header class="site-header" id="top">
@@ -65,36 +67,12 @@
         <div class="hero-product-stage">
       <div class="product-shell product-shell-v2" role="region" aria-label="Estavo agency dashboard preview">
         <div class="window-bar"><span></span><span></span><span></span><small>app.estavo.io</small></div>
-        <div class="dashboard dashboard-current">
-          <aside class="sidebar">
-            <div class="mini-brand"><img src="assets/favicon.png" alt=""></div>
-            <a class="active">Dashboard</a><a>Properties</a><a>Landlords</a><a>Tenants</a><a>Applicants</a><a>Compliance</a><a>Inventory</a><a>Maintenance</a><a>Diary</a><a>Documents</a>
-          </aside>
-          <div class="dash-main">
-            <div class="preview-welcome">
-              <div><small>Tuesday, 25 August 2026</small><h2>Good morning.</h2><p>Here’s what needs your attention across your portfolio today.</p></div>
-              <img src="assets/estavo-logo.webp" alt="Estavo">
-            </div>
-            <div class="metric-grid metric-grid-four">
-              <article><h3 class="sr-only">Properties</h3><small>Properties</small><strong>53</strong><span>49 managed</span></article>
-              <article><h3 class="sr-only">Landlords</h3><small>Landlords</small><strong>29</strong><span>Client records</span></article>
-              <article><h3 class="sr-only">Active tenants</h3><small>Active tenants</small><strong>47</strong><span>Current records</span></article>
-              <article><h3 class="sr-only">Open maintenance</h3><small>Open maintenance</small><strong>2</strong><span>Needs attention</span></article>
-            </div>
-            <div class="dashboard-lower dashboard-lower-current">
-              <article class="activity-card preview-tasks">
-                <div class="card-heading"><h3>Today’s Tasks</h3><span>+ Add Task</span></div>
-                <div class="preview-filters"><b>Today</b><span>This Week</span><span>Urgent</span><span>All</span></div>
-                <div class="preview-task-stats"><span><small>Overdue</small><strong>1</strong></span><span><small>Today</small><strong>4</strong></span><span><small>Next 7 days</small><strong>9</strong></span></div>
-                <ul><li><i></i>Gas Safety expires today <span class="task-time">Today</span></li><li><i></i>Inventory appointment <time>10:00</time></li></ul>
-              </article>
-              <article class="ai-card preview-actions">
-                <h3>Quick Actions</h3>
-                <div class="quick-action-grid"><span>▦<b>Add Property</b></span><span>▤<b>Add Certificate</b></span><span>▣<b>Book Inventory</b></span><span>↥<b>Upload Document</b></span></div>
-              </article>
-            </div>
-          </div>
-        </div>
+        <div class="dashboard dashboard-current refreshed-preview">
+<aside class="sidebar"><div class="mini-brand"><img src="assets/estavo-logo-light.png" alt="Estavo Property"></div><a class="active">Dashboard</a><a>Properties</a><a>Landlords</a><a>Tenants</a><a>Applicants</a><a>Compliance</a><a>Inventory &amp; Inspections</a><a>Maintenance</a><a>Diary</a><a>Emails</a></aside>
+<div class="dash-main"><div class="preview-welcome"><div><small>Sample workspace</small><h2>Good morning.</h2><p>Your portfolio at a glance.</p></div></div>
+<div class="metric-grid metric-grid-four"><article><small>Active Properties</small><strong>24</strong><span>20 managed</span></article><article><small>Landlords</small><strong>15</strong><span>Client records</span></article><article><small>Active Tenants</small><strong>22</strong><span>Current records</span></article><article><small>Open Maintenance</small><strong>4</strong><span>Items requiring action</span></article></div>
+<article class="preview-actions refresh-quick"><h3>Quick Actions</h3><div class="quick-action-grid"><span><b>Add Property</b></span><span><b>Add Certificate</b></span><span><b>Book Inventory</b></span><span><b>Upload Document</b></span><span><b>Report Maintenance</b></span></div></article>
+<div class="dashboard-lower dashboard-lower-current"><article class="activity-card"><h3>Tasks &amp; Diary</h3><div class="refresh-alert">Overdue tasks<strong>2</strong></div><div class="refresh-alert">Due today<strong>1</strong></div><div class="refresh-alert">Next 7 days<strong>3</strong></div></article><article class="activity-card"><h3>Compliance Alerts</h3><div class="refresh-alert">Expired Gas Safety<strong>1</strong></div><div class="refresh-alert">Expired EICR<strong>2</strong></div><div class="refresh-alert">Overdue Rent Reviews<strong>3</strong></div><div class="refresh-alert">Expired EPC<strong>0</strong></div></article></div></div></div>
       </div>
         </div>
 

@@ -61,48 +61,20 @@ const badge = (value) => `<span class="status-badge ${statusClass(value)}">${val
 const readonly = `<div class="demo-readonly-note"><i class="fa-solid fa-lock"></i>This is a read-only demo. All records are fictional and actions are disabled.</div>`;
 
 function dashboard() {
-  content.innerHTML = `
-    <section class="dashboard-welcome" aria-labelledby="dashboardGreeting">
-      <div class="dashboard-welcome-copy">
-        <p class="dashboard-date">Friday, 31 July 2026</p>
-        <h1 id="dashboardGreeting">Good morning, Alex.</h1>
-        <p class="dashboard-welcome-text">Here is what needs your attention across your portfolio today.</p>
-      </div>
-      <img src="assets/estavo-logo.webp" alt="Estavo" class="dashboard-welcome-logo">
-    </section>
-
-    <section class="stats">
-      <div class="stat-card"><span class="stat-card-icon"><i class="fa-regular fa-building"></i></span><h3>Managed Properties</h3><p>49</p><small>Portfolio total</small></div>
-      <div class="stat-card"><span class="stat-card-icon"><i class="fa-regular fa-handshake"></i></span><h3>Landlords</h3><p>28</p><small>Client records</small></div>
-      <div class="stat-card"><span class="stat-card-icon"><i class="fa-solid fa-users"></i></span><h3>Active Tenants</h3><p>46</p><small>Current records</small></div>
-      <div class="stat-card"><span class="stat-card-icon"><i class="fa-solid fa-wrench"></i></span><h3>Open Maintenance</h3><p>4</p><small>Items requiring action</small></div>
-    </section>
-
-    <section class="dashboard-grid">
-      <div class="dashboard-card">
-        <div class="tasks-header"><div class="tasks-heading-actions"><h2>Today's Tasks</h2><a class="add-task-link"><i class="fa-solid fa-plus"></i> Add Task</a></div>
-          <div class="task-filters"><button class="task-filter active">Today</button><button class="task-filter">This Week</button><button class="task-filter">Urgent</button><button class="task-filter">All</button></div>
-        </div>
-        <div class="task-summary"><div class="task-summary-card overdue"><span>Overdue</span><strong>1</strong></div><div class="task-summary-card today"><span>Today</span><strong>4</strong></div><div class="task-summary-card week"><span>Next 7 days</span><strong>9</strong></div></div>
-        <div class="demo-task-list">
-          ${[['Gas Safety expires today','29 Riverside Walk','Today'],['Inventory appointment · 10:00','116 Park Road','10:00'],['Rent review · 14:00','42 Thorpe Road','14:00'],['Applicant viewing · 16:30','116 Park Road','16:30']].map(([a,b,c])=>`<div class="activity-item"><div><strong>${a}</strong><small>${b}</small></div><span>${c}</span></div>`).join('')}
-        </div>
-      </div>
-
-      <div class="dashboard-card quick-actions-card"><h2>Quick Actions</h2><div class="quick-actions-grid">
-        <button><i class="fa-solid fa-building"></i><span>Add Property</span></button>
-        <button><i class="fa-solid fa-file-circle-plus"></i><span>Add Certificate</span></button>
-        <button><i class="fa-regular fa-rectangle-list"></i><span>Book Inventory</span></button>
-        <button><i class="fa-solid fa-upload"></i><span>Upload Document</span></button>
-        <button class="full-width"><i class="fa-solid fa-wrench"></i><span>Report Maintenance</span></button>
-      </div></div>
-
-      <div class="dashboard-card needs-attention-card"><h2>Needs Attention</h2><div class="needs-attention-groups">
-        ${[['fa-fire-flame-curved','Gas Safety',9],['fa-bolt','EICR',12],['fa-bell','Smoke & CO',7],['fa-house','EPC',3],['fa-ellipsis','Other',4]].map(([icon,label,count])=>`<div class="attention-column"><h3><i class="fa-solid ${icon}"></i>${label}<span class="attention-count">${count}</span></h3><div class="attention-list"><div class="attention-item"><strong>${count > 7 ? 'Review required' : 'Upcoming renewals'}</strong><span>${count} records</span></div></div></div>`).join('')}
-      </div></div>
-    </section>
-
-    <section class="dashboard-card recent-activity"><h2>Recent Activity</h2><ul class="activity-list"><li>Payment recorded for 18 Willow Close</li><li>Gas Safety certificate uploaded for 42 Thorpe Road</li><li>New applicant added for 116 Park Road</li><li>Maintenance issue assigned to approved contractor</li></ul></section>`;
+  const tiles = (items) => '<div class="refresh-tiles">'+items.map(([label,value,note])=>'<article><small>'+label+'</small><strong>'+value+'</strong><span>'+note+'</span></article>').join('')+'</div>';
+  const alerts = (items) => items.map(([label,value])=>'<div class="refresh-row"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+  const panel = (title,body,view,label) => '<section class="refresh-panel"><h2>'+title+'</h2>'+body+(view?'<button class="refresh-link" data-go="'+view+'">'+label+' →</button>':'')+'</section>';
+  content.innerHTML = '<div class="refresh-dashboard"><section class="refresh-welcome"><small>Friday, 31 July 2026 · Sample workspace</small><h1>Good morning.</h1><p>Your portfolio at a glance.</p></section>'+
+  tiles([['Active Properties','6','5 occupied'],['Landlords','4','Client records'],['Active Tenants','5','Current records'],['Open Maintenance','4','Items requiring action']])+
+  panel('Quick Actions','<div class="refresh-actions">'+['Add Property','Add Certificate','Book Inventory','Upload Document','Report Maintenance'].map(x=>'<button disabled>'+x+'</button>').join('')+'</div>')+
+  '<div class="refresh-columns">'+panel('Tasks & Diary',alerts([['Overdue tasks',1],['Due today',4],['Next 7 days',9]])+'<p>Inventory appointment · 10:00</p>','diary','Open Diary')+
+  panel('Compliance Alerts',alerts([['Expired Gas Safety',0],['Expired EICR',0],['Overdue Rent Reviews',1],['Expired EPC',0],['Smoke & CO due today',1]]),'compliance','Open Compliance')+'</div>'+
+  panel('Tenancy Alerts',alerts([['Tenancy End Date Passed',0],['Tenancies Ending Soon (0–7 days)',0],['Tenancies Ending Soon (8–30 days)',1],['Tenancies Ending Soon (31–60 days)',1],['Tenancy Status Review',1]]),'tenants','Open Tenants')+
+  panel('Financial Overview', '<p>July 2026 · Sample rent ledger</p>'+tiles([['Expected Rent','£5,375.00','Rent Ledger'],['Rent Received','£4,450.00','Rent Ledger'],['Outstanding Rent','£925.00','Unpaid rent'],['Landlord Payments','£4,000.00','Illustrative payments']]),'finance','View Rent Ledger')+
+  panel('Overdue Rent',tiles([['Total Overdue','£925.00','Past due'],['Previous Arrears','£0.00','Earlier periods'],['Current Month Overdue','£925.00','July 2026'],['Accounts Overdue','1','Part paid']])+alerts([['29 Riverside Walk','£925.00']]),'finance','View Rent Ledger')+
+  panel('Upcoming Rent Payments','<p>1 August 2026 · Illustrative next rent period</p>'+tiles([['Expected Rent','£5,375.00','Remaining to collect'],['Payments Due','5','Sample tenancies'],['Due Today','0','31 July 2026']])+alerts(demoData.finance.map(r=>[r[0],r[3]])),'finance','View Rent Ledger')+
+  panel('Activity Feed',alerts([['Demo user · Payment recorded','18 Willow Close'],['Demo user · Maintenance updated','29 Riverside Walk'],['Demo user · Certificate uploaded','42 Thorpe Road']]))+'</div>';
+  content.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>openView(button.dataset.go)));
 }
 
 function tablePage({eyebrow, title, subtitle, button, headers, rows}) {
@@ -132,14 +104,14 @@ function finance() {
   content.innerHTML = `
     <section class="page-header finance-header"><div><p class="eyebrow">Rent Management</p><h1>Finance</h1><p>Track rent due, payments received and arrears.</p></div><button class="primary-action"><i class="fa-solid fa-plus"></i> Record Payment</button></section>
     <section class="finance-summary">
-      <article class="finance-stat"><span>Rent Due</span><strong>£46,875.00</strong><small>July 2026</small></article>
-      <article class="finance-stat success"><span>Received</span><strong>£45,950.00</strong><small>Payments recorded</small></article>
+      <article class="finance-stat"><span>Rent Due</span><strong>£5,375.00</strong><small>July 2026</small></article>
+      <article class="finance-stat success"><span>Received</span><strong>£4,450.00</strong><small>Payments recorded</small></article>
       <article class="finance-stat danger"><span>Outstanding</span><strong>£925.00</strong><small>Due less received</small></article>
-      <article class="finance-stat"><span>Collection Rate</span><strong>98.0%</strong><small>For selected month</small></article>
+      <article class="finance-stat"><span>Collection Rate</span><strong>82.8%</strong><small>For selected month</small></article>
     </section>
     ${readonly}
     <section class="dashboard-card finance-ledger-card">
-      <div class="finance-toolbar"><div><h2>Rent Ledger</h2><p>July 2026 · 49 active tenancies</p></div><div class="finance-filters"><input type="month" value="2026-07"><select><option>All statuses</option><option>Paid</option><option>Part paid</option><option>Due</option></select><input id="financeSearch" type="search" placeholder="Search property or tenant"></div></div>
+      <div class="finance-toolbar"><div><h2>Rent Ledger</h2><p>July 2026 · 5 active tenancies</p></div><div class="finance-filters"><input type="month" value="2026-07"><select><option>All statuses</option><option>Paid</option><option>Part paid</option><option>Due</option></select><input id="financeSearch" type="search" placeholder="Search property or tenant"></div></div>
       <div class="table-scroll"><table class="finance-table"><thead><tr><th>Property</th><th>Tenant</th><th>Due Date</th><th>Rent Due</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody>${demoData.finance.map(r=>`<tr><td class="demo-table-link">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${badge(r[6])}</td><td><button class="secondary-action">View</button></td></tr>`).join('')}</tbody></table></div>
     </section>`;
   document.getElementById('financeSearch')?.addEventListener('input', e => { const q=e.target.value.toLowerCase(); content.querySelectorAll('tbody tr').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(q)); });
