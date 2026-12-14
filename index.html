@@ -78,6 +78,23 @@
 .hero-product-stage .refreshed-preview .preview-extra{margin-top:5px}
 .hero-product-stage::before{background:radial-gradient(ellipse,rgba(213,168,51,.13),transparent 72%)}
 }
+
+/* Panoramic desktop preview with a subtle frosted left edge */
+@media(min-width:981px){
+.hero-showcase-layout > .container{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;grid-template-rows:auto auto;column-gap:24px}
+.hero-product-stage{align-self:center}
+.hero-product-stage .product-shell-v2{position:relative;overflow:hidden}
+.hero-product-stage .product-shell-v2::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(248,249,252,.32),rgba(248,249,252,.12) 22%,rgba(248,249,252,0) 55%)}
+.hero-product-stage .product-shell-v2 .refreshed-preview .preview-welcome{min-height:0!important;height:auto!important;padding:8px 10px!important}
+.hero-product-stage .refreshed-preview .metric-grid-four article{min-height:0!important;height:auto!important;padding:6px!important}
+.hero-product-stage .refreshed-preview .activity-card{min-height:0!important;height:auto!important}
+.hero-product-stage .refreshed-preview .sidebar a{padding:3px 4px}
+.hero-product-stage .refreshed-preview .dash-main{padding:7px}
+.hero-product-stage .refreshed-preview .mini-brand{height:52px;min-height:52px}
+.hero-product-stage .refreshed-preview .mini-brand img{height:52px;max-height:52px}
+.hero-product-stage .product-shell-v2 .dashboard{min-height:0!important;height:auto!important}
+.hero-showcase-layout .hero-copy-centred{padding-top:12px}
+}
 </style></head>
 
 <body>
