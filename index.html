@@ -24,6 +24,36 @@
   <link rel="stylesheet" href="styles.css?v=2.4.13">
 <style>
 .refreshed-preview .dash-main{background:#f4f5f9}.refreshed-preview .preview-welcome{background:#24263b;color:white;border:0}.refreshed-preview .preview-welcome h2,.refreshed-preview .preview-welcome p{color:white}.refreshed-preview .preview-welcome small{color:#e2c66e}.refreshed-preview .mini-brand img{width:100%;max-width:90px;object-fit:contain}.refreshed-preview .metric-grid article:nth-child(1){background:#e8eefb}.refreshed-preview .metric-grid article:nth-child(2){background:#e7f0e8}.refreshed-preview .metric-grid article:nth-child(3){background:#eee8f8}.refreshed-preview .metric-grid article:nth-child(4){background:#faf0d8}.refreshed-preview .refresh-quick{background:white;border:1px solid #dce1eb;border-radius:10px;padding:10px;margin:10px 0}.refreshed-preview .quick-action-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.refreshed-preview .quick-action-grid span{min-height:30px;padding:5px;background:#f4f5f9}.refreshed-preview .quick-action-grid b{font-size:8px}.refreshed-preview .refresh-alert{display:flex;justify-content:space-between;gap:4px;background:#e8eefb;border-radius:5px;padding:7px;margin:5px 0;font-size:10px}.refreshed-preview .refresh-alert:nth-child(2){background:#f6e5e5}.refreshed-preview .refresh-alert:nth-child(3){background:#faf0d8}.refreshed-preview .refresh-alert:nth-child(4){background:#e7f0e8}@media(max-width:600px){.refreshed-preview .quick-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compact homepage-only dashboard preview */
+.hero-product-stage .refreshed-preview .sidebar{background:#151e30;width:125px;flex:0 0 125px;padding:8px 6px;gap:1px}
+.hero-product-stage .refreshed-preview .sidebar a{display:flex;align-items:center;gap:5px;font-size:8px;line-height:1.2;padding:5px 4px;color:#dbe1eb;min-height:0}
+.hero-product-stage .refreshed-preview .sidebar a span{width:12px;flex:none;text-align:center;color:#cbd4e4}
+.hero-product-stage .refreshed-preview .sidebar a.active{background:#30394a;color:#f2d17b}
+.hero-product-stage .refreshed-preview .mini-brand img{width:65px;max-height:48px}
+.hero-product-stage .refreshed-preview .dash-main{min-width:0;padding:9px}
+.hero-product-stage .refreshed-preview .preview-welcome{min-height:0;padding:10px}
+.hero-product-stage .refreshed-preview .preview-welcome h2{font-size:19px;margin:3px 0}
+.hero-product-stage .refreshed-preview .refresh-quick{padding:7px;margin:6px 0}
+.hero-product-stage .refreshed-preview .activity-card{padding:7px;min-width:0}
+.hero-product-stage .refreshed-preview h3{font-size:11px;margin:0 0 5px}
+.hero-product-stage .refreshed-preview .refresh-alert{font-size:8px;padding:4px;margin:3px 0}
+.hero-product-stage .refreshed-preview .dashboard-lower-current{grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.hero-product-stage .refreshed-preview .preview-extra{margin-top:6px}
+.hero-product-stage .refreshed-preview .preview-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.hero-product-stage .refreshed-preview .metric-grid-four article{padding:6px}
+.hero-product-stage .refreshed-preview .metric-grid-four article strong{font-size:13px}
+@media(min-width:981px){
+.hero-showcase-layout > .container{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);gap:12px 26px;align-items:center;min-height:0}
+.hero-showcase-layout .hero-copy-centred{width:100%;max-width:none;grid-column:1;grid-row:1;margin:0;padding:0}
+.hero-showcase-layout .hero-copy-centred h1{font-size:clamp(34px,3.35vw,57px);line-height:1.04}
+.hero-product-stage{position:relative;top:auto;left:auto;width:100%;max-width:none;grid-column:2;grid-row:1 / span 2;margin:0}
+.hero-product-stage .product-shell-v2{opacity:1;max-width:none}
+.hero-product-stage .product-shell-v2 .dashboard{min-height:0}
+.hero-showcase-layout::after{display:none}
+.hero-showcase-layout .hero-benefits{grid-column:1;grid-row:2;margin:0;align-self:start}
+}
+@media(max-width:600px){.hero-product-stage .refreshed-preview .sidebar{display:none}.hero-product-stage .refreshed-preview .dashboard-lower-current{grid-template-columns:1fr}}
 </style></head>
 
 <body>
@@ -68,11 +98,11 @@
       <div class="product-shell product-shell-v2" role="region" aria-label="Estavo agency dashboard preview">
         <div class="window-bar"><span></span><span></span><span></span><small>app.estavo.io</small></div>
         <div class="dashboard dashboard-current refreshed-preview">
-<aside class="sidebar"><div class="mini-brand"><img src="assets/estavo-logo-light.png" alt="Estavo Property"></div><a class="active">Dashboard</a><a>Properties</a><a>Landlords</a><a>Tenants</a><a>Applicants</a><a>Compliance</a><a>Inventory &amp; Inspections</a><a>Maintenance</a><a>Diary</a><a>Emails</a></aside>
+<aside class="sidebar"><div class="mini-brand"><img src="assets/estavo-logo-light.png" alt="Estavo Property"></div><a class="active"><span aria-hidden="true">⌂</span>Dashboard</a><a><span aria-hidden="true">▦</span>Properties</a><a><span aria-hidden="true">♙</span>Landlords</a><a><span aria-hidden="true">♧</span>Tenants</a><a><span aria-hidden="true">＋</span>Applicants</a><a><span aria-hidden="true">✓</span>Compliance</a><a><span aria-hidden="true">▤</span>Inventory &amp; Inspections</a><a><span aria-hidden="true">⚒</span>Maintenance</a><a><span aria-hidden="true">▣</span>Diary</a><a><span aria-hidden="true">✉</span>Emails</a><a><span aria-hidden="true">▧</span>Documents</a><a><span aria-hidden="true">▥</span>Client Account</a><a><span aria-hidden="true">▥</span>Reports</a><a><span aria-hidden="true">⚙</span>Settings</a><a><span aria-hidden="true">↪</span>Sign Out</a></aside>
 <div class="dash-main"><div class="preview-welcome"><div><small>Sample workspace</small><h2>Good morning.</h2><p>Your portfolio at a glance.</p></div></div>
 <div class="metric-grid metric-grid-four"><article><small>Active Properties</small><strong>24</strong><span>20 managed</span></article><article><small>Landlords</small><strong>15</strong><span>Client records</span></article><article><small>Active Tenants</small><strong>22</strong><span>Current records</span></article><article><small>Open Maintenance</small><strong>4</strong><span>Items requiring action</span></article></div>
 <article class="preview-actions refresh-quick"><h3>Quick Actions</h3><div class="quick-action-grid"><span><b>Add Property</b></span><span><b>Add Certificate</b></span><span><b>Book Inventory</b></span><span><b>Upload Document</b></span><span><b>Report Maintenance</b></span></div></article>
-<div class="dashboard-lower dashboard-lower-current"><article class="activity-card"><h3>Tasks &amp; Diary</h3><div class="refresh-alert">Overdue tasks<strong>2</strong></div><div class="refresh-alert">Due today<strong>1</strong></div><div class="refresh-alert">Next 7 days<strong>3</strong></div></article><article class="activity-card"><h3>Compliance Alerts</h3><div class="refresh-alert">Expired Gas Safety<strong>1</strong></div><div class="refresh-alert">Expired EICR<strong>2</strong></div><div class="refresh-alert">Overdue Rent Reviews<strong>3</strong></div><div class="refresh-alert">Expired EPC<strong>0</strong></div></article></div></div></div>
+<div class="dashboard-lower dashboard-lower-current"><article class="activity-card"><h3>Tasks &amp; Diary</h3><div class="refresh-alert">Overdue tasks<strong>2</strong></div><div class="refresh-alert">Due today<strong>1</strong></div><div class="refresh-alert">Next 7 days<strong>3</strong></div></article><article class="activity-card"><h3>Compliance Alerts</h3><div class="refresh-alert">Expired Gas Safety<strong>1</strong></div><div class="refresh-alert">Expired EICR<strong>2</strong></div><div class="refresh-alert">Overdue Rent Reviews<strong>3</strong></div><div class="refresh-alert">Expired EPC<strong>0</strong></div><div class="refresh-alert">Overdue Inspections<strong>1</strong></div></article></div><article class="activity-card preview-extra"><h3>Tenancy Alerts</h3><div class="preview-pair"><div class="refresh-alert">Ending soon<strong>2</strong></div><div class="refresh-alert">Status review<strong>3</strong></div></div></article><article class="activity-card preview-extra"><h3>Financial Overview</h3><div class="metric-grid metric-grid-four"><article><small>Expected Rent</small><strong>£18,400</strong></article><article><small>Rent Received</small><strong>£12,600</strong></article><article><small>Outstanding Rent</small><strong>£5,800</strong></article><article><small>Landlord Payments</small><strong>£10,200</strong></article></div></article></div></div>
       </div>
         </div>
 
