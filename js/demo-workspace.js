@@ -61,12 +61,14 @@ const badge = (value) => `<span class="status-badge ${statusClass(value)}">${val
 const readonly = `<div class="demo-readonly-note"><i class="fa-solid fa-lock"></i>This is a read-only demo. All records are fictional and actions are disabled.</div>`;
 
 function dashboard() {
-  const tiles = (items) => '<div class="refresh-tiles">'+items.map(([label,value,note])=>'<article><small>'+label+'</small><strong>'+value+'</strong><span>'+note+'</span></article>').join('')+'</div>';
+  const icons = {"Active Properties":"building","Landlords":"user-tie","Active Tenants":"users","Open Maintenance":"wrench","Add Property":"building-circle-check","Add Certificate":"file-circle-plus","Book Inventory":"clipboard-list","Upload Document":"upload","Report Maintenance":"wrench","Tasks & Diary":"calendar-check","Compliance Alerts":"shield-halved","Tenancy Alerts":"calendar-days","Financial Overview":"wallet","Quick Actions":"bolt","Expected Rent":"sterling-sign","Rent Received":"circle-check","Outstanding Rent":"clock","Landlord Payments":"money-bill-transfer","Overdue Rent":"triangle-exclamation","Upcoming Rent Payments":"calendar-days","Activity Feed":"clock-rotate-left"};
+  const icon = label => icons[label] ? '<i class="fa-solid fa-'+icons[label]+'" aria-hidden="true" style="margin-right:6px"></i>' : '';
+  const tiles = (items) => '<div class="refresh-tiles">'+items.map(([label,value,note])=>'<article><small>'+icon(label)+label+'</small><strong>'+value+'</strong><span>'+note+'</span></article>').join('')+'</div>';
   const alerts = (items) => items.map(([label,value])=>'<div class="refresh-row"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
-  const panel = (title,body,view,label) => '<section class="refresh-panel"><h2>'+title+'</h2>'+body+(view?'<button class="refresh-link" data-go="'+view+'">'+label+' →</button>':'')+'</section>';
+  const panel = (title,body,view,label) => '<section class="refresh-panel"><h2>'+icon(title)+title+'</h2>'+body+(view?'<button class="refresh-link" data-go="'+view+'">'+label+' →</button>':'')+'</section>';
   content.innerHTML = '<div class="refresh-dashboard"><section class="refresh-welcome"><small>Friday, 31 July 2026 · Sample workspace</small><h1>Good morning.</h1><p>Your portfolio at a glance.</p></section>'+
   tiles([['Active Properties','6','5 occupied'],['Landlords','4','Client records'],['Active Tenants','5','Current records'],['Open Maintenance','4','Items requiring action']])+
-  panel('Quick Actions','<div class="refresh-actions">'+['Add Property','Add Certificate','Book Inventory','Upload Document','Report Maintenance'].map(x=>'<button disabled>'+x+'</button>').join('')+'</div>')+
+  panel('Quick Actions','<div class="refresh-actions">'+['Add Property','Add Certificate','Book Inventory','Upload Document','Report Maintenance'].map(x=>'<button disabled>'+icon(x)+x+'</button>').join('')+'</div>')+
   '<div class="refresh-columns">'+panel('Tasks & Diary',alerts([['Overdue tasks',1],['Due today',4],['Next 7 days',9]])+'<p>Inventory appointment · 10:00</p>','diary','Open Diary')+
   panel('Compliance Alerts',alerts([['Expired Gas Safety',0],['Expired EICR',0],['Overdue Rent Reviews',1],['Expired EPC',0],['Smoke & CO due today',1]]),'compliance','Open Compliance')+'</div>'+
   panel('Tenancy Alerts',alerts([['Tenancy End Date Passed',0],['Tenancies Ending Soon (0–7 days)',0],['Tenancies Ending Soon (8–30 days)',1],['Tenancies Ending Soon (31–60 days)',1],['Tenancy Status Review',1]]),'tenants','Open Tenants')+
