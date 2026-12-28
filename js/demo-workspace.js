@@ -149,6 +149,12 @@ function inventory(){
  content.querySelectorAll('[data-inventory]').forEach(b=>b.onclick=()=>{const r=reports[Number(b.dataset.inventory)];content.innerHTML=`<button type="button" class="compliance-back">← Back to Inventory</button><section class="page-header"><div><p class="eyebrow">Illustrative report · ${r[0]}</p><h1>${r[2]}</h1><p>${r[1]} · ${r[3]}</p></div></section>${readonly}<section class="refresh-panel"><h2>Report Summary</h2><div class="refresh-row"><span>Status</span><strong>${r[4]}</strong></div><div class="refresh-row"><span>Overall condition</span><strong>${r[5]}</strong></div><h2>Inspection Notes</h2><p>${r[6]}</p><p>Fictional sample report — no actual inspection or tenant data.</p></section>`;content.querySelector('.compliance-back').onclick=inventory;window.scrollTo(0,0)});
 }
 
+function sampleRegister(title,subtitle,headers,records){tablePage({eyebrow:'Demo Workspace',title,subtitle,headers,rows:records.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>')})}
+function reports(){sampleRegister('Reports','Portfolio reporting and performance insights.',['Report','Period','Result'],[['Occupancy','July 2026','5 of 6 occupied (83.3%)'],['Rent Collection','July 2026','£4,450 of £5,375'],['Arrears','July 2026','£925 outstanding'],['Maintenance','July 2026','4 open issues']])}
+function settings(){sampleRegister('Settings','Read-only workspace configuration.',['Setting','Sample value'],[['Agency','Harbour &amp; Key Lettings'],['Location','Peterborough'],['Currency','GBP'],['Time zone','Europe/London'],['User role','Demo viewer'],['Notifications','Disabled in public demo']])}
+function diary(){sampleRegister('Diary','Upcoming appointments and portfolio tasks.',['Date','Property','Appointment','Status'],[['03 Aug 2026','29 Riverside Walk','Contractor visit','Booked'],['05 Aug 2026','7 Orchard Mews','Mid-term inspection','Scheduled'],['07 Aug 2026','116 Park Road','Viewing','Scheduled']])}
+function financeMenu(){content.innerHTML='<section class="refresh-welcome"><small>Client Accounting</small><h1>Finance</h1><p>Manage rent, landlord statements and business finances.</p></section>'+readonly+'<div class="refresh-tiles" style="margin-top:18px">'+['Rent Receipts','Rent Calendar / Ledger','Landlord Statements','Client Payments','Recharges','Business Finance'].map((v,i)=>'<article><strong>£</strong><button class="refresh-link" data-fin="'+i+'">'+v+'</button></article>').join('')+'</div>';content.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.fin);if(i===1){finance()}else{let names=['Rent Receipts','','Landlord Statements','Client Payments','Recharges','Business Finance'];let rows=[[['18 Willow Close','01 Jul 2026','£925.00','Received'],['29 Riverside Walk','01 Jul 2026','£250.00','Part paid']],[],[['July 2026','Sample landlord statement','£925.00','Illustrative']], [['July 2026','Sample client payment','£800.00','Illustrative']], [['18 Willow Close','Cupboard repair','£45.00','Illustrative']], [['July 2026','Office expenses','£120.00','Illustrative']]];sampleRegister(names[i],'Fictional financial examples.',['Reference','Description / date','Amount','Status'],rows[i])}content.insertAdjacentHTML('afterbegin','<button class="compliance-back">← Back to Finance</button>');content.querySelector('.compliance-back').onclick=financeMenu})}
+
 const views = {
   dashboard,
   properties,
@@ -158,11 +164,11 @@ const views = {
   compliance,
   inventory,
   maintenance,
-  diary:()=>placeholder('Diary','fa-calendar','View appointments, inspections and portfolio tasks.'),
+  diary,
   documents,
-  finance,
-  reports:()=>placeholder('Reports','fa-chart-column','Portfolio reporting and performance insights.'),
-  settings:()=>placeholder('Settings','fa-gear','Workspace configuration and user preferences.')
+  finance:financeMenu,
+  reports,
+  settings
 };
 
 function openView(name, updateHash=true) {
