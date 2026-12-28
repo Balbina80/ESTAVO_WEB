@@ -137,6 +137,18 @@ function placeholder(title, icon, text) {
   content.innerHTML = `<section class="page-header"><div><p class="eyebrow">Demo Workspace</p><h1>${title}</h1><p>${text}</p></div></section>${readonly}<section class="dashboard-card demo-empty-card"><i class="fa-solid ${icon}"></i><h2>${title}</h2><p>This screen uses the same Estavo application shell and visual system. Sample functionality is intentionally limited in the public read-only demo.</p></section>`;
 }
 
+function inventory(){
+ const reports=[
+ ['INV-1001','42 Thorpe Road','Check-in','28 Jul 2026','Completed','Good','Clean throughout; meter readings recorded; two sets of keys issued.'],
+ ['INV-1002','18 Willow Close','Mid-term Inspection','24 Jul 2026','Completed','Good','Minor wear to kitchen cupboard hinge; maintenance referral M-2046.'],
+ ['INV-1003','116 Park Road','Check-out','20 Jul 2026','Completed','Fair','Carpet wear noted in hallway; keys returned; final meter readings recorded.'],
+ ['INV-1004','7 Orchard Mews','Mid-term Inspection','05 Aug 2026','Scheduled','Pending','Inspection booked; condition assessment pending.'],
+ ['INV-1005','5 Cathedral View','Check-in','15 Jul 2026','Completed','Good','Clean rooms; smoke alarm test recorded; keys issued.']
+ ];
+ tablePage({eyebrow:'Portfolio Operations',title:'Inventory',subtitle:'Manage check-ins, check-outs and property condition reports.',button:'New Report',headers:['Reference','Property','Report Type','Date','Status','Condition',''],rows:reports.map((r,i)=>`<tr><td class="demo-table-link">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${badge(r[4])}</td><td>${badge(r[5])}</td><td><button type="button" class="secondary-action" data-inventory="${i}">View</button></td></tr>`)});
+ content.querySelectorAll('[data-inventory]').forEach(b=>b.onclick=()=>{const r=reports[Number(b.dataset.inventory)];content.innerHTML=`<button type="button" class="compliance-back">← Back to Inventory</button><section class="page-header"><div><p class="eyebrow">Illustrative report · ${r[0]}</p><h1>${r[2]}</h1><p>${r[1]} · ${r[3]}</p></div></section>${readonly}<section class="refresh-panel"><h2>Report Summary</h2><div class="refresh-row"><span>Status</span><strong>${r[4]}</strong></div><div class="refresh-row"><span>Overall condition</span><strong>${r[5]}</strong></div><h2>Inspection Notes</h2><p>${r[6]}</p><p>Fictional sample report — no actual inspection or tenant data.</p></section>`;content.querySelector('.compliance-back').onclick=inventory;window.scrollTo(0,0)});
+}
+
 const views = {
   dashboard,
   properties,
@@ -144,7 +156,7 @@ const views = {
   tenants,
   applicants,
   compliance,
-  inventory:()=>placeholder('Inventory','fa-rectangle-list','Manage check-ins, check-outs and property condition reports.'),
+  inventory,
   maintenance,
   diary:()=>placeholder('Diary','fa-calendar','View appointments, inspections and portfolio tasks.'),
   documents,
